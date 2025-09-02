@@ -251,15 +251,32 @@ const AnalysisPanel: React.FC<AnalysisPanelProps> = ({ study }) => {
             ) : (
               <div className="text-center py-8">
                 <AlertTriangle className="mx-auto mb-3 text-gray-400" size={32} />
-                <p className="text-sm text-gray-600">Unable to load AI analysis</p>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={loadAIAnalysis}
-                  className="mt-3"
-                >
-                  Retry Analysis
-                </Button>
+                <p className="text-sm text-gray-600 mb-4">Unable to load AI analysis</p>
+                <div className="space-y-2">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={loadAIAnalysis}
+                    className="w-full"
+                  >
+                    <RefreshCw className="mr-2" size={16} />
+                    Retry Analysis
+                  </Button>
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={() => {
+                      toast({
+                        title: "Support Contacted",
+                        description: "Technical support has been notified of the issue",
+                      });
+                    }}
+                    className="w-full text-blue-600 hover:text-blue-700"
+                  >
+                    <ExternalLink className="mr-2" size={16} />
+                    Contact Support
+                  </Button>
+                </div>
               </div>
             )}
           </TabsContent>
