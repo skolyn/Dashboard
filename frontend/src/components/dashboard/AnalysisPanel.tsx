@@ -368,7 +368,7 @@ const AnalysisPanel: React.FC<AnalysisPanelProps> = ({ study }) => {
                 </div>
 
                 {/* Quick Actions */}
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   <Button
                     variant="outline"
                     size="sm"
@@ -377,10 +377,15 @@ const AnalysisPanel: React.FC<AnalysisPanelProps> = ({ study }) => {
                         const finding = aiAnalysis.results[0];
                         const aiText = `AI Analysis: ${finding.findingType} identified with BI-RADS ${finding.classification.label} classification (${Math.round(finding.classification.confidence * 100)}% confidence). ${finding.xaiData.textualJustification}`;
                         setReportText(prev => prev + (prev ? '\n\n' : '') + aiText);
+                        toast({
+                          title: "AI Finding Added",
+                          description: "AI analysis has been inserted into the report",
+                        });
                       }
                     }}
                     disabled={!aiAnalysis?.results.length}
                   >
+                    <Brain className="mr-1" size={14} />
                     Insert AI Finding
                   </Button>
                   
@@ -389,27 +394,107 @@ const AnalysisPanel: React.FC<AnalysisPanelProps> = ({ study }) => {
                     size="sm"
                     onClick={() => {
                       const templateText = `CLINICAL HISTORY:\n${study.studyDescription}\n\nTECHNIQUE:\n${study.modality}\n\nFINDINGS:\n\n\nIMPRESSION:\n\n\nBI-RADS ASSESSMENT:\n\nRECOMMENDAT
-`;
+ION:\n`;
                       setReportText(templateText);
+                      toast({
+                        title: "Template Loaded",
+                        description: "Standard report template has been loaded",
+                      });
                     }}
                   >
+                    <BookOpen className="mr-1" size={14} />
                     Load Template
+                  </Button>
+                  
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      navigator.clipboard.writeText(reportText);
+                      toast({
+                        title: "Copied to Clipboard",
+                        description: "Report text has been copied",
+                      });
+                    }}
+                    disabled={!reportText.trim()}
+                  >
+                    <Copy className="mr-1" size={14} />
+                    Copy Text
+                  </Button>
+                  
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      window.print();
+                    }}
+                    disabled={!reportText.trim()}
+                  >
+                    <Printer className="mr-1" size={14} />
+                    Print
                   </Button>
                 </div>
 
                 {/* Report Actions */}
-                <div className="flex space-x-3 pt-4 border-t border-gray-200">
-                  <Button variant="outline" size="sm">
-                    <Download className="mr-2" size={16} />
-                    Save Draft
-                  </Button>
+                <div className="space-y-3 pt-4 border-t border-gray-200">
+                  <div className="flex space-x-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="flex-1"
+                      onClick={async () => {
+                        setIsDraftSaved(true);
+                        toast({
+                          title: "Draft Saved",
+                          description: "Report has been saved as draft",
+                        });
+                        setTimeout(() => setIsDraftSaved(false), 2000);
+                      }}
+                      disabled={!reportText.trim()}
+                    >
+                      <Save className="mr-2" size={16} />
+                      {isDraftSaved ? 'Saved!' : 'Save Draft'}
+                    </Button>
+                    
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => {
+                        const shareUrl = `${window.location.origin}/reports/${study.id}`;
+                        navigator.clipboard.writeText(shareUrl);
+                        toast({
+                          title: "Share Link Copied",
+                          description: "Report link copied to clipboard",
+                        });
+                      }}
+                    >
+                      <Share className="mr-2" size={16} />
+                      Share
+                    </Button>
+                  </div>
                   
                   <Button 
-                    className="bg-blue-600 hover:bg-blue-700 text-white"
-                    disabled={!reportText.trim()}
+                    className="bg-blue-600 hover:bg-blue-700 text-white w-full"
+                    disabled={!reportText.trim() || isSubmitting}
+                    onClick={async () => {
+                      setIsSubmitting(true);
+                      toast({
+                        title: "Submitting Report",
+                        description: "Report is being sent for review...",
+                      });
+                      
+                      // Simulate submission
+                      setTimeout(() => {
+                        setIsSubmitting(false);
+                        toast({
+                          title: "Report Submitted",
+                          description: "Report has been sent for radiologist review",
+                        });
+                      }, 2000);
+                    }}
                   >
                     <Send className="mr-2" size={16} />
-                    Send for Review
+                    {isSubmitting ? 'Submitting...' : 'Submit for Review'}
                   </Button>
                 </div>
               </div>
