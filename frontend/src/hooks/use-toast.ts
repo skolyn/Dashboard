@@ -144,7 +144,7 @@ function dispatch(action: Action) {
 function toast({ ...props }: Omit<ToasterToast, "id">) {
   const id = genId()
 
-  const update = (props) =>
+  const update = (props: ToasterToast) =>
     dispatch({
       type: "UPDATE_TOAST",
       toast: { ...props, id },
