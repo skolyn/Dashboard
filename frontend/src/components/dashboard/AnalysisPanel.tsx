@@ -9,7 +9,14 @@ import {
   AlertTriangle,
   Activity,
   Download,
-  Send
+  Send,
+  RefreshCw,
+  BookOpen,
+  Copy,
+  ExternalLink,
+  Printer,
+  Share,
+  Save
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { Button } from '../ui/button';
