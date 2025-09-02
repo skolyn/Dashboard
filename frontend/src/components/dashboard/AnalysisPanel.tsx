@@ -39,6 +39,9 @@ const AnalysisPanel: React.FC<AnalysisPanelProps> = ({ study }) => {
   const [isLoadingHistory, setIsLoadingHistory] = useState(false);
   const [reportText, setReportText] = useState('');
   const [selectedFeature, setSelectedFeature] = useState<string | null>(null);
+  const [isDraftSaved, setIsDraftSaved] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     loadAIAnalysis();
