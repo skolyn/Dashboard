@@ -130,9 +130,9 @@ export const reducer = (state: State, action: Action): State => {
   }
 }
 
-const listeners = []
+const listeners: Array<(state: State) => void> = []
 
-let memoryState = { toasts: [] }
+let memoryState: State = { toasts: [] }
 
 function dispatch(action) {
   memoryState = reducer(memoryState, action)
