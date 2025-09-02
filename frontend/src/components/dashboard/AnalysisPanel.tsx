@@ -26,6 +26,7 @@ import { Textarea } from '../ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { PatientStudy, AIAnalysisResult, HistoricalStudy } from '../../types';
 import { mockApiService } from '../../services/mockApi';
+import { useToast } from '../../hooks/use-toast';
 
 interface AnalysisPanelProps {
   study: PatientStudy;
