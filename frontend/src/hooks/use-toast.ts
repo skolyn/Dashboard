@@ -141,9 +141,7 @@ function dispatch(action: Action) {
   })
 }
 
-function toast({
-  ...props
-}) {
+function toast({ ...props }: Omit<ToasterToast, "id">) {
   const id = genId()
 
   const update = (props) =>
