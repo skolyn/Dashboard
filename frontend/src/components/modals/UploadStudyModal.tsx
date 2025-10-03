@@ -168,23 +168,28 @@ const UploadStudyModal: React.FC<UploadStudyModalProps> = ({ isOpen, onClose }) 
 
                 <div className="space-y-2">
                   <Label>Select Modality</Label>
-                  <div className="grid grid-cols-2 gap-3">
-                    {modalities.map((modality) => (
-                      <button
-                        key={modality.value}
-                        onClick={() => setSelectedModality(modality.value)}
-                        className={`
-                          p-4 rounded-lg border-2 text-left transition-all
-                          ${selectedModality === modality.value
-                            ? 'border-blue-500 bg-blue-50'
-                            : 'border-gray-200 hover:border-gray-300'
-                          }
-                        `}
-                      >
-                        <div className="text-2xl mb-2">{modality.icon}</div>
-                        <div className="font-medium text-sm">{modality.label}</div>
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-1 gap-3">
+                    {modalities.map((modality) => {
+                      const IconComponent = modality.icon === 'Activity' ? Activity : 
+                                            modality.icon === 'Scan' ? Scan :
+                                            Heart;
+                      return (
+                        <button
+                          key={modality.value}
+                          onClick={() => setSelectedModality(modality.value)}
+                          className={`
+                            p-4 rounded-lg border-2 text-left transition-all flex items-center space-x-3
+                            ${selectedModality === modality.value
+                              ? 'border-blue-500 bg-blue-50'
+                              : 'border-gray-200 hover:border-gray-300'
+                            }
+                          `}
+                        >
+                          <IconComponent size={24} className="text-blue-600" />
+                          <div className="font-medium text-sm">{modality.label}</div>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
