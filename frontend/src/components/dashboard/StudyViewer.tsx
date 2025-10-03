@@ -138,8 +138,7 @@ const StudyViewer: React.FC<StudyViewerProps> = ({ study }) => {
     });
   };
 
-  const maxSlices = sequences.find(s => s.id === activeSequence)?.id === 't2' ? 32 : 
-                   sequences.find(s => s.id === activeSequence)?.id === 't1c' ? 28 : 24;
+  const maxSlices = 1; // Chest X-rays are typically single images
 
   if (!dicomStudy) {
     return (
