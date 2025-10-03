@@ -352,32 +352,14 @@ const StudyViewer: React.FC<StudyViewerProps> = ({ study }) => {
             <div>
               <h3 className="text-white text-sm font-medium mb-3">Slice Navigation</h3>
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setIsPlaying(!isPlaying)}
-                      className="text-gray-300 hover:text-white"
-                      title={isPlaying ? 'Pause' : 'Play'}
-                    >
-                      {isPlaying ? <Pause size={16} /> : <Play size={16} />}
-                    </Button>
-                    <span className="text-gray-300 text-sm">
-                      {Math.min(currentSlice + 1, maxSlices)} / {maxSlices}
-                    </span>
-                  </div>
-                  <div className="text-xs text-gray-400">
-                    {isPlaying ? 'Playing' : 'Paused'}
-                  </div>
+                <div className="text-center">
+                  <span className="text-gray-300 text-sm">
+                    Single Image Study
+                  </span>
+                  <p className="text-xs text-gray-400 mt-1">
+                    Chest X-ray images are static views
+                  </p>
                 </div>
-                <Slider
-                  value={[Math.min(currentSlice, maxSlices - 1)]}
-                  onValueChange={(value) => setCurrentSlice(value[0])}
-                  max={maxSlices - 1}
-                  step={1}
-                  className="w-full"
-                />
               </div>
             </div>
 
