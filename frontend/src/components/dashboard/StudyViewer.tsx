@@ -506,22 +506,16 @@ const StudyViewer: React.FC<StudyViewerProps> = ({ study }) => {
         </div>
       </div>
 
-      {/* Slice Scrubber */}
-      <div className="h-20 bg-gray-800 border-t border-gray-700 p-2">
-        <div className="flex space-x-1 overflow-x-auto h-full">
-          {Array.from({ length: maxSlices }, (_, i) => (
-            <div
-              key={i}
-              onClick={() => setCurrentSlice(i)}
-              className={`
-                flex-shrink-0 w-16 h-12 bg-gray-700 rounded cursor-pointer flex items-center justify-center transition-all hover:bg-gray-600
-                ${i === currentSlice ? 'border-2 border-blue-500 bg-gray-600' : 'border border-gray-600'}
-              `}
-              title={`Slice ${i + 1}`}
-            >
-              <span className="text-gray-300 text-xs">{i + 1}</span>
-            </div>
-          ))}
+      {/* Study Information Footer */}
+      <div className="h-16 bg-gray-800 border-t border-gray-700 p-4 flex items-center justify-between">
+        <div className="text-gray-300 text-sm">
+          <span className="font-medium">Study Type:</span> {study.modality}
+        </div>
+        <div className="text-gray-300 text-sm">
+          <span className="font-medium">Acquired:</span> {new Date(study.studyDate).toLocaleDateString()}
+        </div>
+        <div className="text-gray-300 text-sm">
+          <span className="font-medium">Status:</span> {study.status}
         </div>
       </div>
     </div>
