@@ -244,7 +244,7 @@ const StudyViewer: React.FC<StudyViewerProps> = ({ study }) => {
           </Button>
         </div>
 
-        {/* Sequence Tabs */}
+        {/* View Tabs */}
         <Tabs value={activeSequence} onValueChange={setActiveSequence} className="flex items-center">
           <TabsList className="bg-gray-700">
             {sequences.map((seq) => (
