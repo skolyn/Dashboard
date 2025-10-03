@@ -292,7 +292,7 @@ const StudyViewer: React.FC<StudyViewerProps> = ({ study }) => {
 
                 {/* Mock DICOM Image */}
                 <div className="w-full h-full flex items-center justify-center">
-                  {viewport === 'XAI' && showXAI ? (
+                  {viewport === 'AI Analysis' && showXAI ? (
                     <div className="relative w-full h-full">
                       <div 
                         className="w-full h-full bg-gradient-to-br from-blue-900 via-purple-900 to-red-900 opacity-60"
