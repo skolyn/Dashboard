@@ -23,7 +23,7 @@ export interface PatientStudy {
   patientName: string;
   patientAge: number;
   patientSex: 'M' | 'F';
-  modality: 'Breast MRI' | 'Brain MRI' | 'Knee MRI' | 'Chest CT';
+  modality: 'Chest X-ray' | 'Chest CT' | 'Chest MRI';
   studyDate: string;
   status: 'Urgent AI Finding' | 'AI Finding' | 'AI Normal' | 'Pending Analysis';
   assignedTo?: string;
