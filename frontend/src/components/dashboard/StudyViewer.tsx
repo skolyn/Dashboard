@@ -302,9 +302,9 @@ const StudyViewer: React.FC<StudyViewerProps> = ({ study }) => {
                       ></div>
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="text-center text-white">
-                          <div className="w-24 h-24 bg-red-500 bg-opacity-70 rounded-full mx-auto mb-2 animate-pulse"></div>
-                          <p className="text-sm">AI Heatmap Overlay</p>
-                          <p className="text-xs text-gray-300">BI-RADS 5 Region</p>
+                          <div className="w-32 h-20 bg-red-500 bg-opacity-70 rounded-lg mx-auto mb-2 animate-pulse"></div>
+                          <p className="text-sm">AI Pneumothorax Detection</p>
+                          <p className="text-xs text-gray-300">Critical Finding - 45% collapse</p>
                         </div>
                       </div>
                     </div>
