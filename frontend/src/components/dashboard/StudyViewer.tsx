@@ -319,7 +319,7 @@ const StudyViewer: React.FC<StudyViewerProps> = ({ study }) => {
                           <span className="text-gray-500 text-sm">Chest X-ray {viewport}</span>
                         </div>
                         <p className="text-gray-400 text-sm">
-                          Slice {Math.min(currentSlice + 1, maxSlices)} / {maxSlices}
+                          {viewport} - Single Image
                         </p>
                         <p className="text-gray-500 text-xs">
                           Zoom: {zoom}% | WL: {windowLevel[0]} | WW: {windowWidth[0]}
