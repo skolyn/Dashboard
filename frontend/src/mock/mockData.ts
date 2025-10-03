@@ -228,43 +228,165 @@ export const mockPatientStudies: PatientStudy[] = [
   ...additionalChestStudies
 ];
 
-export const mockAIAnalysis: AIAnalysisResult = {
-  requestId: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
-  modelName: 'skolyn-lung-classifier',
-  modelVersion: 'v2.1.0-chest',
-  executionMetadata: {
-    inferenceTimeMs: 8240,
-    timestampUtc: '2025-01-15T14:30:00Z'
-  },
-  results: [
-    {
-      findingId: 'f1a2b3c4-d5e6-f789-0123-456789abcdef',
-      findingType: 'Pneumothorax',
-      coordinates: {
-        type: '3D_BOUNDING_BOX',
-        values: [[245, 120, 0], [380, 280, 1]]
-      },
-      classification: {
-        system: 'BI-RADS',
-        label: 'Critical',
-        confidence: 0.947
-      },
-      measurements: [
-        { name: 'Pneumothorax Size', value: 45, unit: '%' },
-        { name: 'Affected Area', value: 12.4, unit: 'cm²' }
-      ],
-      xaiData: {
-        heatmapGcsUri: '/mock_assets/heatmaps/pneumothorax_heatmap.png',
-        textualJustification: 'Critical pneumothorax detected with high confidence. The AI model identified characteristic features including absent lung markings in the right upper lobe, clear pleural line separation, and hyperlucency consistent with tension pneumothorax requiring immediate intervention.',
-        contributingFeatures: [
-          { feature: 'Pleural Line Visualization', importance: 0.68 },
-          { feature: 'Hyperlucent Area Detection', importance: 0.24 },
-          { feature: 'Absent Lung Markings', importance: 0.08 }
-        ]
+// Multiple AI analysis scenarios for different chest X-ray findings
+export const mockAIAnalysisResults = {
+  'SKO-847261': { // Pneumothorax case
+    requestId: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+    modelName: 'skolyn-chest-ai',
+    modelVersion: 'v3.2.1-cxr',
+    executionMetadata: {
+      inferenceTimeMs: 6840,
+      timestampUtc: '2025-01-15T14:30:00Z'
+    },
+    results: [
+      {
+        findingId: 'f1a2b3c4-d5e6-f789-0123-456789abcdef',
+        findingType: 'Tension Pneumothorax',
+        coordinates: {
+          type: '3D_BOUNDING_BOX',
+          values: [[245, 120, 0], [380, 280, 1]]
+        },
+        classification: {
+          system: 'Emergency Triage',
+          label: 'Critical - Immediate',
+          confidence: 0.947
+        },
+        measurements: [
+          { name: 'Pneumothorax Size', value: 45, unit: '%' },
+          { name: 'Mediastinal Shift', value: 2.3, unit: 'cm' },
+          { name: 'Affected Lung Volume', value: 52, unit: '%' }
+        ],
+        xaiData: {
+          heatmapGcsUri: '/mock_assets/heatmaps/pneumothorax_heatmap.png',
+          textualJustification: 'Critical tension pneumothorax detected with high confidence. The AI identified absent lung markings in the right hemithorax, clear pleural line separation, mediastinal shift to the left, and tracheal deviation. Immediate chest tube decompression required.',
+          contributingFeatures: [
+            { feature: 'Pleural Line Visualization', importance: 0.42 },
+            { feature: 'Mediastinal Shift Detection', importance: 0.28 },
+            { feature: 'Absent Lung Markings', importance: 0.18 },
+            { feature: 'Tracheal Deviation', importance: 0.12 }
+          ]
+        }
       }
-    }
-  ]
+    ]
+  },
+  'SKO-847301': { // Pleural effusion case
+    requestId: 'b2c3d4e5-f6g7-8901-2345-678901bcdef2',
+    modelName: 'skolyn-chest-ai',
+    modelVersion: 'v3.2.1-cxr',
+    executionMetadata: {
+      inferenceTimeMs: 7120,
+      timestampUtc: '2025-01-15T14:30:00Z'
+    },
+    results: [
+      {
+        findingId: 'f2b3c4d5-e6f7-8901-2345-678901bcdef2',
+        findingType: 'Large Pleural Effusion',
+        coordinates: {
+          type: '3D_BOUNDING_BOX',
+          values: [[180, 280, 0], [320, 480, 1]]
+        },
+        classification: {
+          system: 'Emergency Triage',
+          label: 'Urgent - Same Day',
+          confidence: 0.912
+        },
+        measurements: [
+          { name: 'Effusion Height', value: 8.5, unit: 'cm' },
+          { name: 'Estimated Volume', value: 1200, unit: 'mL' },
+          { name: 'Lung Compression', value: 35, unit: '%' }
+        ],
+        xaiData: {
+          heatmapGcsUri: '/mock_assets/heatmaps/effusion_heatmap.png',
+          textualJustification: 'Large right pleural effusion with significant lung compression. Meniscus sign present at costophrenic angle. Contralateral mediastinal shift indicates significant fluid accumulation requiring thoracentesis.',
+          contributingFeatures: [
+            { feature: 'Meniscus Sign Detection', importance: 0.45 },
+            { feature: 'Costophrenic Angle Blunting', importance: 0.32 },
+            { feature: 'Mediastinal Shift', importance: 0.23 }
+          ]
+        }
+      }
+    ]
+  },
+  'SKO-847302': { // Lung mass case
+    requestId: 'c3d4e5f6-g7h8-9012-3456-789012cdef34',
+    modelName: 'skolyn-chest-ai',
+    modelVersion: 'v3.2.1-cxr',
+    executionMetadata: {
+      inferenceTimeMs: 9340,
+      timestampUtc: '2025-01-15T14:30:00Z'
+    },
+    results: [
+      {
+        findingId: 'f3c4d5e6-f7g8-9012-3456-789012cdef34',
+        findingType: 'Pulmonary Mass',
+        coordinates: {
+          type: '3D_BOUNDING_BOX',
+          values: [[290, 180, 0], [340, 230, 1]]
+        },
+        classification: {
+          system: 'Lung-RADS',
+          label: '4X - Suspicious',
+          confidence: 0.856
+        },
+        measurements: [
+          { name: 'Mass Diameter', value: 4.2, unit: 'cm' },
+          { name: 'Spiculation Index', value: 0.73, unit: 'ratio' },
+          { name: 'Density', value: 45, unit: 'HU equivalent' }
+        ],
+        xaiData: {
+          heatmapGcsUri: '/mock_assets/heatmaps/mass_heatmap.png',
+          textualJustification: 'Spiculated mass in right upper lobe with irregular borders and surrounding ground-glass opacity. Morphology highly suspicious for primary lung malignancy. Recommend urgent CT chest with contrast and tissue sampling.',
+          contributingFeatures: [
+            { feature: 'Spiculated Margins', importance: 0.48 },
+            { feature: 'Irregular Shape', importance: 0.31 },
+            { feature: 'Size Criteria', importance: 0.21 }
+          ]
+        }
+      }
+    ]
+  },
+  'SKO-847262': { // Pulmonary nodule case
+    requestId: 'd4e5f6g7-h8i9-0123-4567-890123def456',
+    modelName: 'skolyn-chest-ai',
+    modelVersion: 'v3.2.1-cxr',
+    executionMetadata: {
+      inferenceTimeMs: 5240,
+      timestampUtc: '2025-01-15T14:30:00Z'
+    },
+    results: [
+      {
+        findingId: 'f4d5e6f7-g8h9-0123-4567-890123def456',
+        findingType: 'Pulmonary Nodule',
+        coordinates: {
+          type: '3D_BOUNDING_BOX',
+          values: [[220, 190, 0], [235, 205, 1]]
+        },
+        classification: {
+          system: 'Lung-RADS',
+          label: '3 - Probably Benign',
+          confidence: 0.742
+        },
+        measurements: [
+          { name: 'Nodule Diameter', value: 1.2, unit: 'cm' },
+          { name: 'Roundness Factor', value: 0.89, unit: 'ratio' },
+          { name: 'Edge Smoothness', value: 0.76, unit: 'score' }
+        ],
+        xaiData: {
+          heatmapGcsUri: '/mock_assets/heatmaps/nodule_heatmap.png',
+          textualJustification: 'Well-circumscribed round nodule in left mid-lung zone. Smooth margins and homogeneous density suggest benign etiology. Recommend 6-month follow-up chest X-ray or low-dose CT for stability assessment.',
+          contributingFeatures: [
+            { feature: 'Smooth Margins', importance: 0.52 },
+            { feature: 'Round Morphology', importance: 0.28 },
+            { feature: 'Size Assessment', importance: 0.20 }
+          ]
+        }
+      }
+    ]
+  }
 };
+
+// Default analysis for backward compatibility
+export const mockAIAnalysis: AIAnalysisResult = mockAIAnalysisResults['SKO-847261'];
 
 export const mockHistoricalStudies: HistoricalStudy[] = [
   {
