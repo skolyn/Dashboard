@@ -12,18 +12,18 @@ export const mockUser: User = {
 
 // Lung X-ray focused clinical scenarios - realistic cases
 const lungXrayPatients = [
-  // Urgent AI Findings - Critical Cases
+  // Critical Lung X-ray Cases - Urgent Findings
   {
     id: 'SKO-847261',
     patientId: 'P-847261',
-    patientName: 'Anderson, Sarah M.',
-    patientAge: 42,
-    patientSex: 'F' as const,
-    modality: 'Breast MRI' as const,
+    patientName: 'Anderson, Robert M.',
+    patientAge: 67,
+    patientSex: 'M' as const,
+    modality: 'Chest X-ray' as const,
     studyDate: '2025-01-15T09:30:00Z',
     status: 'Urgent AI Finding' as const,
     assignedTo: 'Dr. Leyla Kerimova',
-    studyDescription: 'Bilateral Breast MRI with Contrast - High-risk screening',
+    studyDescription: 'Chest X-ray PA/Lateral - Suspected pneumothorax, acute dyspnea',
     accessionNumber: 'ACC-847261',
     priority: 'Urgent' as const
   },
@@ -31,27 +31,27 @@ const lungXrayPatients = [
     id: 'SKO-847301',
     patientId: 'P-847301',
     patientName: 'Rodriguez, Carmen E.',
-    patientAge: 48,
+    patientAge: 58,
     patientSex: 'F' as const,
-    modality: 'Brain MRI' as const,
+    modality: 'Chest X-ray' as const,
     studyDate: '2025-01-15T07:45:00Z',
     status: 'Urgent AI Finding' as const,
     assignedTo: 'Dr. Leyla Kerimova',
-    studyDescription: 'Brain MRI - Sudden onset headaches, possible mass effect',
+    studyDescription: 'Chest X-ray PA - Large pleural effusion, shortness of breath',
     accessionNumber: 'ACC-847301',
     priority: 'Urgent' as const
   },
   {
     id: 'SKO-847302',
     patientId: 'P-847302',
-    patientName: 'Thompson, Robert J.',
-    patientAge: 67,
-    patientSex: 'M' as const,
-    modality: 'Chest CT' as const,
+    patientName: 'Thompson, Margaret J.',
+    patientAge: 72,
+    patientSex: 'F' as const,
+    modality: 'Chest X-ray' as const,
     studyDate: '2025-01-15T08:15:00Z',
     status: 'Urgent AI Finding' as const,
     assignedTo: 'Dr. Leyla Kerimova',
-    studyDescription: 'Chest CT - Lung nodule follow-up, smoking history',
+    studyDescription: 'Chest X-ray PA/Lateral - Possible lung mass, 40-pack-year smoking history',
     accessionNumber: 'ACC-847302',
     priority: 'Urgent' as const
   },
