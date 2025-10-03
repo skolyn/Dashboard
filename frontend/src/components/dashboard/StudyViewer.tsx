@@ -312,12 +312,12 @@ const StudyViewer: React.FC<StudyViewerProps> = ({ study }) => {
                     <div className="w-full h-full bg-gray-800 flex items-center justify-center">
                       <div className="text-center">
                         <div 
-                          className="w-48 h-48 bg-gray-700 rounded-lg mx-auto mb-4 flex items-center justify-center transition-transform"
+                          className="w-48 h-64 bg-gray-700 rounded-lg mx-auto mb-4 flex items-center justify-center transition-transform"
                           style={{
                             transform: `scale(${zoom / 100}) rotate(${rotation}deg) ${flipH ? 'scaleX(-1)' : ''} ${flipV ? 'scaleY(-1)' : ''}`
                           }}
                         >
-                          <span className="text-gray-500 text-sm">DICOM {viewport}</span>
+                          <span className="text-gray-500 text-sm">Chest X-ray {viewport}</span>
                         </div>
                         <p className="text-gray-400 text-sm">
                           Slice {Math.min(currentSlice + 1, maxSlices)} / {maxSlices}
