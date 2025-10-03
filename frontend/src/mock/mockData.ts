@@ -155,57 +155,52 @@ const lungXrayPatients = [
   }
 ];
 
-// Generate additional diverse studies
-const additionalStudies = Array.from({ length: 20 }, (_, i) => {
-  const surnames = ['Garcia', 'Martinez', 'Brown', 'Jones', 'Miller', 'Taylor', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin', 'Thompson', 'Garcia', 'Martinez', 'Robinson', 'Clark', 'Rodriguez', 'Lewis', 'Lee'];
-  const femaleNames = ['Emma', 'Olivia', 'Ava', 'Isabella', 'Sophia', 'Mia', 'Charlotte', 'Amelia', 'Harper', 'Evelyn'];
-  const maleNames = ['Liam', 'Noah', 'Oliver', 'William', 'Elijah', 'James', 'Benjamin', 'Lucas', 'Mason', 'Ethan'];
+// Generate additional chest X-ray studies with realistic clinical scenarios
+const additionalChestStudies = Array.from({ length: 22 }, (_, i) => {
+  const surnames = ['Garcia', 'Martinez', 'Brown', 'Jones', 'Miller', 'Taylor', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin', 'Thompson', 'Robinson', 'Clark', 'Rodriguez', 'Lewis', 'Lee', 'Walker', 'Hall', 'Allen', 'Young'];
+  const femaleNames = ['Emma', 'Olivia', 'Ava', 'Isabella', 'Sophia', 'Charlotte', 'Amelia', 'Harper', 'Evelyn', 'Elizabeth', 'Sofia', 'Victoria'];
+  const maleNames = ['Liam', 'Noah', 'Oliver', 'William', 'Elijah', 'James', 'Benjamin', 'Lucas', 'Mason', 'Ethan', 'Alexander', 'Daniel'];
   
-  const isFemale = i % 2 === 0;
+  const isFemale = i % 3 !== 0; // More male patients as lung diseases are more common in males
   const firstName = isFemale ? femaleNames[i % femaleNames.length] : maleNames[i % maleNames.length];
   const lastName = surnames[i % surnames.length];
-  const modalities = ['Breast MRI', 'Brain MRI', 'Knee MRI', 'Chest CT'] as const;
   const statuses = ['Urgent AI Finding', 'AI Finding', 'AI Normal', 'Pending Analysis'] as const;
   const priorities = ['Urgent', 'High', 'Normal', 'Low'] as const;
   
-  const studyDescriptions = {
-    'Breast MRI': [
-      'Bilateral Breast MRI - Annual screening',
-      'Breast MRI - Contrast enhancement evaluation',
-      'Breast MRI - Post-biopsy changes assessment',
-      'Breast MRI - Neoadjuvant therapy monitoring',
-      'Breast MRI - High-risk screening protocol'
-    ],
-    'Brain MRI': [
-      'Brain MRI - Neurological symptoms evaluation',
-      'Brain MRI - Seizure disorder follow-up',
-      'Brain MRI - Cognitive decline assessment',
-      'Brain MRI - Post-surgical monitoring',
-      'Brain MRI - Migraine investigation'
-    ],
-    'Knee MRI': [
-      'Knee MRI - Sports injury evaluation',
-      'Knee MRI - Arthritis assessment',
-      'Knee MRI - Ligament tear evaluation',
-      'Knee MRI - Post-operative follow-up',
-      'Knee MRI - Chronic pain investigation'
-    ],
-    'Chest CT': [
-      'Chest CT - Pulmonary nodule follow-up',
-      'Chest CT - Lung cancer screening',
-      'Chest CT - Pneumonia evaluation',
-      'Chest CT - Post-surgical monitoring',
-      'Chest CT - Dyspnea investigation'
-    ]
-  };
+  // Chest X-ray specific clinical descriptions
+  const chestXrayDescriptions = [
+    'Chest X-ray PA - Chronic cough evaluation, smoking history',
+    'Chest X-ray PA/Lateral - Dyspnea workup, possible COPD',
+    'Chest X-ray PA - Routine annual physical examination',
+    'Chest X-ray PA/Lateral - Post-treatment tuberculosis follow-up',
+    'Chest X-ray PA - Pre-operative clearance for surgery',
+    'Chest X-ray PA/Lateral - Chest pain evaluation, rule out pneumonia',
+    'Chest X-ray PA - Employment screening, asbestos exposure history',
+    'Chest X-ray PA/Lateral - Follow-up lung nodule, stable appearance',
+    'Chest X-ray PA - Post-antibiotic pneumonia treatment',
+    'Chest X-ray PA/Lateral - Hemoptysis evaluation, concern for malignancy',
+    'Chest X-ray PA - Routine screening, high-risk smoker',
+    'Chest X-ray PA/Lateral - Shortness of breath, heart failure assessment',
+    'Chest X-ray PA - Contact tuberculosis screening',
+    'Chest X-ray PA/Lateral - Chronic bronchitis exacerbation',
+    'Chest X-ray PA - Occupational pneumoconiosis surveillance',
+    'Chest X-ray PA/Lateral - Post-trauma rib fracture evaluation',
+    'Chest X-ray PA - Fever and productive cough, possible pneumonia',
+    'Chest X-ray PA/Lateral - Lung cancer screening, family history',
+    'Chest X-ray PA - Post-chemotherapy treatment monitoring',
+    'Chest X-ray PA/Lateral - Interstitial lung disease follow-up',
+    'Chest X-ray PA - Immigration medical examination',
+    'Chest X-ray PA/Lateral - Post-surgical lobectomy follow-up'
+  ];
 
-  const modality = modalities[i % 4];
   const status = statuses[
-    i < 3 ? 0 : // First 3 urgent
-    i < 8 ? 1 : // Next 5 AI findings
-    i < 15 ? 2 : // Next 7 normal
+    i < 2 ? 0 : // First 2 urgent
+    i < 7 ? 1 : // Next 5 AI findings  
+    i < 16 ? 2 : // Next 9 normal
     3 // Rest pending
   ];
+
+  const radiologists = ['Dr. Leyla Kerimova', 'Dr. James Wilson', 'Dr. Sarah Chen', 'Dr. Michael Rodriguez'];
 
   return {
     id: `SKO-84730${8 + i}`,
@@ -213,11 +208,11 @@ const additionalStudies = Array.from({ length: 20 }, (_, i) => {
     patientName: `${lastName}, ${firstName} ${String.fromCharCode(65 + (i % 26))}.`,
     patientAge: 25 + (i % 55),
     patientSex: (isFemale ? 'F' : 'M') as 'F' | 'M',
-    modality,
-    studyDate: new Date(2025, 0, 15, 8 + (i % 10), (i * 20) % 60).toISOString(),
+    modality: 'Chest X-ray' as const,
+    studyDate: new Date(2025, 0, 15, 7 + (i % 12), (i * 25) % 60).toISOString(),
     status,
-    assignedTo: i % 4 === 0 ? 'Dr. Leyla Kerimova' : i % 4 === 1 ? 'Dr. James Wilson' : i % 4 === 2 ? 'Dr. Sarah Chen' : undefined,
-    studyDescription: studyDescriptions[modality][i % studyDescriptions[modality].length],
+    assignedTo: i % 5 === 0 ? radiologists[i % 4] : undefined,
+    studyDescription: chestXrayDescriptions[i % chestXrayDescriptions.length],
     accessionNumber: `ACC-84730${8 + i}`,
     priority: priorities[
       status === 'Urgent AI Finding' ? 0 :
@@ -229,8 +224,8 @@ const additionalStudies = Array.from({ length: 20 }, (_, i) => {
 });
 
 export const mockPatientStudies: PatientStudy[] = [
-  ...realisticPatients,
-  ...additionalStudies
+  ...lungXrayPatients,
+  ...additionalChestStudies
 ];
 
 export const mockAIAnalysis: AIAnalysisResult = {
