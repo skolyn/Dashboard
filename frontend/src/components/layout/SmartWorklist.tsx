@@ -128,10 +128,9 @@ const SmartWorklist: React.FC<SmartWorklistProps> = ({ onStudySelect, selectedSt
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="All">All Modalities</SelectItem>
-              <SelectItem value="Breast MRI">Breast MRI</SelectItem>
-              <SelectItem value="Brain MRI">Brain MRI</SelectItem>
-              <SelectItem value="Knee MRI">Knee MRI</SelectItem>
+              <SelectItem value="Chest X-ray">Chest X-ray</SelectItem>
               <SelectItem value="Chest CT">Chest CT</SelectItem>
+              <SelectItem value="Chest MRI">Chest MRI</SelectItem>
             </SelectContent>
           </Select>
 
