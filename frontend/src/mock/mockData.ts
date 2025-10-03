@@ -10,8 +10,8 @@ export const mockUser: User = {
   avatar: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&h=150&fit=crop&crop=face'
 };
 
-// Realistic patient names and diverse clinical scenarios
-const realisticPatients = [
+// Lung X-ray focused clinical scenarios - realistic cases
+const lungXrayPatients = [
   // Urgent AI Findings - Critical Cases
   {
     id: 'SKO-847261',
