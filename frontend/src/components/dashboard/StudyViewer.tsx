@@ -79,12 +79,12 @@ const StudyViewer: React.FC<StudyViewerProps> = ({ study }) => {
   ];
 
   const sequences = [
-    { id: 't1', label: 'T1 Sagittal', description: '24 images' },
-    { id: 't2', label: 'T2 Axial', description: '32 images' },
-    { id: 't1c', label: 'T1+C Coronal', description: '28 images' }
+    { id: 'pa', label: 'PA View', description: '1 image' },
+    { id: 'lateral', label: 'Lateral View', description: '1 image' },
+    { id: 'apical', label: 'Apical View', description: '1 image' }
   ];
 
-  const viewports = ['Sagittal', 'Axial', 'Coronal', 'XAI'];
+  const viewports = ['PA View', 'Lateral View', 'Previous Study', 'AI Analysis'];
 
   const handleToolSelect = (toolId: ViewerTool) => {
     setActiveTool(toolId);
