@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Upload, FileImage, CheckCircle, AlertCircle, Folder } from 'lucide-react';
+import { X, Upload, FileImage, CheckCircle, AlertCircle, Folder, Activity, Scan, Heart } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
