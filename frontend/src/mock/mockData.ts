@@ -230,36 +230,36 @@ export const mockPatientStudies: PatientStudy[] = [
 
 export const mockAIAnalysis: AIAnalysisResult = {
   requestId: 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
-  modelName: 'skolyn-breast-classifier',
-  modelVersion: 'v1.0.0-mvp',
+  modelName: 'skolyn-lung-classifier',
+  modelVersion: 'v2.1.0-chest',
   executionMetadata: {
-    inferenceTimeMs: 12540,
+    inferenceTimeMs: 8240,
     timestampUtc: '2025-01-15T14:30:00Z'
   },
   results: [
     {
       findingId: 'f1a2b3c4-d5e6-f789-0123-456789abcdef',
-      findingType: 'Mass',
+      findingType: 'Pneumothorax',
       coordinates: {
         type: '3D_BOUNDING_BOX',
-        values: [[128, 150, 78], [145, 165, 92]]
+        values: [[245, 120, 0], [380, 280, 1]]
       },
       classification: {
         system: 'BI-RADS',
-        label: '5',
-        confidence: 0.962
+        label: 'Critical',
+        confidence: 0.947
       },
       measurements: [
-        { name: 'Longest Diameter', value: 17.3, unit: 'mm' },
-        { name: 'Volume', value: 2.8, unit: 'cm³' }
+        { name: 'Pneumothorax Size', value: 45, unit: '%' },
+        { name: 'Affected Area', value: 12.4, unit: 'cm²' }
       ],
       xaiData: {
-        heatmapGcsUri: '/mock_assets/heatmaps/case1_heatmap.nii.gz',
-        textualJustification: 'The classification is based on the presence of highly suspicious features, including spiculated margins and a Type 3 (washout) enhancement kinetic profile, which are strongly correlated with malignancy.',
+        heatmapGcsUri: '/mock_assets/heatmaps/pneumothorax_heatmap.png',
+        textualJustification: 'Critical pneumothorax detected with high confidence. The AI model identified characteristic features including absent lung markings in the right upper lobe, clear pleural line separation, and hyperlucency consistent with tension pneumothorax requiring immediate intervention.',
         contributingFeatures: [
-          { feature: 'Margin Spiculation', importance: 0.75 },
-          { feature: 'Enhancement Kinetics', importance: 0.20 },
-          { feature: 'Internal Heterogeneity', importance: 0.05 }
+          { feature: 'Pleural Line Visualization', importance: 0.68 },
+          { feature: 'Hyperlucent Area Detection', importance: 0.24 },
+          { feature: 'Absent Lung Markings', importance: 0.08 }
         ]
       }
     }
