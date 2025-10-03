@@ -112,18 +112,18 @@ const lungXrayPatients = [
     priority: 'High' as const
   },
 
-  // AI Normal - Clear studies
+  // Normal Lung X-ray Studies - Clear findings
   {
     id: 'SKO-847263',
     patientId: 'P-847263',
     patientName: 'Johnson, Emily R.',
     patientAge: 28,
     patientSex: 'F' as const,
-    modality: 'Breast MRI' as const,
+    modality: 'Chest X-ray' as const,
     studyDate: '2025-01-15T11:00:00Z',
     status: 'AI Normal' as const,
     assignedTo: 'Dr. Leyla Kerimova',
-    studyDescription: 'Breast MRI - Routine screening, low risk',
+    studyDescription: 'Chest X-ray PA - Routine employment screening, healthy non-smoker',
     accessionNumber: 'ACC-847263',
     priority: 'Normal' as const
   },
@@ -131,12 +131,12 @@ const lungXrayPatients = [
     id: 'SKO-847306',
     patientId: 'P-847306',
     patientName: 'Davis, Christopher M.',
-    patientAge: 45,
+    patientAge: 35,
     patientSex: 'M' as const,
-    modality: 'Brain MRI' as const,
+    modality: 'Chest X-ray' as const,
     studyDate: '2025-01-15T15:30:00Z',
     status: 'AI Normal' as const,
-    studyDescription: 'Brain MRI - Headache evaluation, no red flags',
+    studyDescription: 'Chest X-ray PA/Lateral - Pre-operative clearance, no acute findings',
     accessionNumber: 'ACC-847306',
     priority: 'Normal' as const
   },
@@ -144,12 +144,12 @@ const lungXrayPatients = [
     id: 'SKO-847307',
     patientId: 'P-847307',
     patientName: 'Wilson, Ashley T.',
-    patientAge: 33,
+    patientAge: 41,
     patientSex: 'F' as const,
-    modality: 'Knee MRI' as const,
+    modality: 'Chest X-ray' as const,
     studyDate: '2025-01-15T16:15:00Z',
     status: 'AI Normal' as const,
-    studyDescription: 'Knee MRI - Post-surgical follow-up, healing well',
+    studyDescription: 'Chest X-ray PA - Follow-up pneumonia, complete resolution',
     accessionNumber: 'ACC-847307',
     priority: 'Low' as const
   }
