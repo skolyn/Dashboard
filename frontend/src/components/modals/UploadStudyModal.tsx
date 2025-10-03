@@ -24,10 +24,9 @@ const UploadStudyModal: React.FC<UploadStudyModalProps> = ({ isOpen, onClose }) 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
   const modalities = [
-    { value: 'breast-mri', label: 'Breast MRI', icon: '🔍' },
-    { value: 'brain-mri', label: 'Brain MRI', icon: '🧠' },
-    { value: 'knee-mri', label: 'Knee MRI', icon: '🦴' },
-    { value: 'chest-ct', label: 'Chest CT', icon: '🫁' }
+    { value: 'chest-xray', label: 'Chest X-ray', icon: 'Activity' },
+    { value: 'chest-ct', label: 'Chest CT', icon: 'Scan' },
+    { value: 'chest-mri', label: 'Chest MRI', icon: 'Heart' }
   ];
 
   const handleDrag = (e: React.DragEvent) => {
